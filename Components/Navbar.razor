@@ -6,7 +6,7 @@
    - Center: Navigation links to page sections
    - Right: Spacer (reserved for future features) *@
 
-<nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/20 border-b border-white/10">
+<header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/20 border-b border-white/10">
     <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center h-16">
             @* Logo and brand name (left) *@
@@ -25,11 +25,12 @@
             </div>
 
             @* Navigation links (center) *@
-            <nav class="flex-1 flex justify-center items-baseline space-x-8">
+            <nav class="@(_isMenuOpen ? "flex absolute top-full left-0 w-full flex-col bg-black/90 px-4 py-2 md:static md:w-auto md:flex-row md:bg-transparent md:p-0" : "hidden md:flex") md:flex-1 md:justify-center md:items-baseline md:space-x-8">
                 @foreach (var link in SiteData.Navigation)
                 {
                     <a href="@link.Href"
-                       class="text-white/90 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 relative group">
+                       @onclick="CloseMenu"
+                       class="block w-full text-white/90 hover:text-white hover:bg-white/10 px-3 py-3 md:w-auto md:py-2 rounded-md text-sm font-medium transition-all duration-300 relative group">
                         @link.Text
                         @* Animated underline on hover *@
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 group-hover:w-full transition-all duration-300"></span>
@@ -37,12 +38,24 @@
                 }
             </nav>
 
-            @* Right spacer (reserved for social icons or language toggle) *@
-            <div class="flex-1"></div>
+            <button type="button"
+                    class="md:hidden ml-auto px-3 py-2 text-sm font-medium text-white hover:bg-white/10 rounded-md"
+                    aria-expanded="@_isMenuOpen"
+                    aria-label="Toggle navigation"
+                    @onclick="ToggleMenu">
+                @(_isMenuOpen ? "Close" : "Menu")
+            </button>
+
+            <div class="hidden md:block md:flex-1"></div>
         </div>
     </div>
-</nav>
+</header>
 
 @code {
     private readonly ProfileData _profile = SiteData.Profile;
+    private bool _isMenuOpen;
+
+    private void ToggleMenu() => _isMenuOpen = !_isMenuOpen;
+
+    private void CloseMenu() => _isMenuOpen = false;
 }
