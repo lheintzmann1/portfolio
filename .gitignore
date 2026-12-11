@@ -8,7 +8,3 @@ obj/
 
 # JS
 /node_modules
-package-lock.json
-
-# Generated tailwind CSS file
-/wwwroot/assets/tailwind.css

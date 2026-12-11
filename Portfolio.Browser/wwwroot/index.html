@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/portfolio/" />
+    <title>Lucas HEINTZMANN</title>
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+
+    <link rel="preload" id="webassembly" />
+    <script type="importmap"></script>
+    <script type="module" src="main#[.{fingerprint}].js"></script>
+    <link rel="stylesheet" href="./app.css" />
+</head>
+
+<body>
+    <div id="hero-video-layer" aria-hidden="true">
+        <video id="blackhole-video" autoplay muted loop playsinline preload="auto">
+            <source src="assets/blackhole.webm" type="video/webm" />
+        </video>
+    </div>
+
+    <div id="out">
+        <div class="avalonia-splash">
+            <div class="splash-ring"></div>
+        </div>
+    </div>
+</body>
+
+</html>
