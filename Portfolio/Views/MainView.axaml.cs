@@ -1,9 +1,11 @@
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Portfolio.Controls;
 using Portfolio.Services;
 using Portfolio.Styles;
@@ -94,10 +96,18 @@ public partial class MainView : UserControl
         {
             topLevel.Background = Brushes.Transparent;
             topLevel.TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
-            // The browser backend reports no transparency support, so Avalonia paints
-            // TransparencyBackgroundFallback (Fluent's opaque #202020) under everything,
-            // hiding the HTML blackhole video behind the canvas.
+            // The browser backend reports no transparency support, so TopLevel paints
+            // TransparencyBackgroundFallback (Fluent's opaque #202020) on its
+            // PART_TransparencyFallback border, hiding the HTML blackhole video behind the
+            // canvas. TopLevel only copies that brush onto the border in OnApplyTemplate,
+            // which has already run by now: set the property for any future re-template,
+            // and clear the border that is already there.
             topLevel.TransparencyBackgroundFallback = Brushes.Transparent;
+            foreach (var border in topLevel.GetVisualDescendants().OfType<Border>())
+            {
+                if (border.Name == "PART_TransparencyFallback")
+                    border.Background = null;
+            }
         }
     }
 
