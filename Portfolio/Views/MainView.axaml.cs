@@ -94,6 +94,10 @@ public partial class MainView : UserControl
         {
             topLevel.Background = Brushes.Transparent;
             topLevel.TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
+            // The browser backend reports no transparency support, so Avalonia paints
+            // TransparencyBackgroundFallback (Fluent's opaque #202020) under everything,
+            // hiding the HTML blackhole video behind the canvas.
+            topLevel.TransparencyBackgroundFallback = Brushes.Transparent;
         }
     }
 
